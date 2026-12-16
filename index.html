@@ -2,86 +2,32 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DASTURXON — Milliy Taomlar · Makkah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASTURXON Makkah — Milliy Taomlar Yetkazib Berish</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --emerald-deep: #08291E;
-            --emerald-mid: #0E3F2E;
-            --emerald-card: #124B38;
-            --cream-paper: #FBF7EF;
-            --cream-soft: #F3EBDC;
-            --gold-rich: #D8A84E;
-            --gold-light: #F2D388;
-            --wood-rim: #7A4823;
-            --wood-dark: #492811;
-            --ink-dark: #16241D;
-        }
-
-        * {
-            box-sizing: border-box;
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
         }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--emerald-deep);
-            color: var(--ink-dark);
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
+        /* Maxsus skrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-
-        /* Wooden Dastarkhan & Oriental Arch Ambient Backdrop */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background-image:
-                linear-gradient(180deg, rgba(7, 36, 26, 0.88) 0%, rgba(11, 46, 34, 0.82) 50%, rgba(6, 27, 20, 0.94) 100%),
-                url('https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=1400&q=85');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
         }
-
-        .serif-display {
-            font-family: 'Cormorant Garamond', serif;
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
         }
-
-        .arabic-font {
-            font-family: 'Amiri', serif;
-        }
-
-        /* Handcrafted Carved Wooden Tray Container */
-        .dastarkhan-board {
-            background: linear-gradient(180deg, #FBF7EF 0%, #F4ECDD 100%);
-            border: 4px solid var(--wood-rim);
-            border-radius: 32px;
-            box-shadow:
-                0 22px 50px rgba(0, 0, 0, 0.55),
-                inset 0 0 0 2px rgba(216, 168, 78, 0.45),
-                inset 0 2px 10px rgba(73, 40, 17, 0.14);
-        }
-
-        /* Individual Wooden-Framed Editorial Dish Row */
-        .dish-wood-platter {
-            background: #FFFFFF;
-            border: 2px solid #C89B5B;
-            border-bottom: 4px solid var(--wood-rim);
-            border-radius: 22px;
-            box-shadow: 0 8px 20px rgba(22, 36, 29, 0.08);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .dish-wood-platter:active {
-            transform: scale(0.99);
-        }
-
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -89,884 +35,651 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-3px); }
-        }
-        .float-badge {
-            animation: floatSlow 3.2s ease-in-out infinite;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .animate-slide-up {
-            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
     </style>
 </head>
-<body class="min-h-screen pb-28 select-none">
+<body class="text-slate-800 antialiased pb-24 md:pb-12">
 
-    <div class="max-w-lg mx-auto px-3.5 pt-4">
-
-        <!-- LUXURY EMERALD & GOLD ARCH HERO HEADER (Totally New Identity) -->
-        <header class="relative rounded-[30px] bg-gradient-to-br from-[#0E4632] via-[#0B3828] to-[#062218] border-2 border-[#D8A84E]/70 p-5 text-white shadow-2xl overflow-hidden mb-4">
-            <!-- Decorative Islamic 8-Pointed Star Watermark -->
-            <svg class="absolute -right-8 -top-8 w-44 h-44 text-[#D8A84E]/10 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="20" y="20" width="60" height="60" />
-                <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
-                <circle cx="50" cy="50" r="18" />
-            </svg>
-
-            <!-- Top Controls Row: Location Badge + Language Switcher -->
-            <div class="flex items-center justify-between relative z-10">
-                <div class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-[#F2D388]/30 px-3 py-1 rounded-full text-[11px] font-semibold text-[#F2D388]">
-                    <span>✦</span>
-                    <span id="locationTag">MAKKAH AL-MUKARRAMAH · HALOL</span>
+    <!-- Yuqori Navigatsiya Paneli -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brend logotipi -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-emerald-600/20">
+                    D
                 </div>
-
-                <!-- Language Switcher Pills -->
-                <div class="flex items-center gap-1 bg-black/25 p-1 rounded-full border border-white/10">
-                    <button onclick="setLanguage('uz')" id="btn-lang-uz" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D8A84E] text-[#08291E] transition">UZ</button>
-                    <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white/75 hover:text-white transition">RU</button>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
+                        DASTURXON <span class="text-emerald-600">Makkah</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 mt-0.5">Halol milliy taomlar • Tezkor yetkazish</p>
                 </div>
             </div>
 
-            <!-- Center Brand Signature -->
-            <div class="text-center mt-4 mb-4 relative z-10">
-                <div class="inline-flex items-center justify-center mb-1">
-                    <svg class="w-5 h-5 text-[#F2D388]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <rect x="5" y="5" width="14" height="14" />
-                        <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" />
+            <!-- Ish vaqti va Savatcha tugmasi (Desktop) -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200/60">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Ochiq • 09:00 – 00:00
+                </div>
+                <button onclick="toggleCartModal(true)" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-sm">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                     </svg>
-                </div>
-                <h1 class="serif-display text-3xl font-bold tracking-[0.22em] text-white mt-1">DASTURXON</h1>
-                <p id="heroSubtitle" class="text-xs text-emerald-100/85 mt-1 font-medium">
-                    O‘zbek milliy taomlari · Issiq va halol dasturxon
-                </p>
+                    <span>Savatcha</span>
+                    <span id="header-cart-count" class="bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
             </div>
+        </div>
+    </header>
 
-            <!-- Manzil & Google Maps Location Strip -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Atlas+Uyghur+%26+Uzbek+Restaurant+Batha+Quraish+Makkah&query_place_id=ChIJLf2IxlEFwhUR2aYRP3I7-co"
-               target="_blank" rel="noopener noreferrer"
-               class="relative z-10 bg-black/25 hover:bg-black/35 border border-[#D8A84E]/50 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 transition active:scale-[0.99]">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-[#D8A84E]/20 border border-[#D8A84E]/50 flex items-center justify-center text-sm shrink-0">📍</span>
-                    <div class="min-w-0">
-                        <p id="addressTitleText" class="text-[12px] font-extrabold text-[#F2D388] leading-tight truncate">
-                            Manzil: Makka, Batha Quraish
-                        </p>
-                        <p id="addressSubText" class="text-[10.5px] text-emerald-100/85 truncate mt-0.5">
-                            9RGJ+QMV, Batha Quraish · Xaritada ochish
-                        </p>
+    <!-- Hero Banner -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white p-6 sm:p-10 shadow-xl">
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-emerald-200 text-xs font-semibold tracking-wide uppercase mb-3">
+                    100% Halol • Yangi pishirilgan
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                    Makkada o‘zimizning issiq milliy taomlar!
+                </h2>
+                <p class="text-emerald-100/90 text-sm sm:text-base mb-6 leading-relaxed">
+                    Mehmonxonangizgacha issiq holda yetkazib beramiz. Taomlarni tanlang va bir necha soniyada buyurtma bering.
+                </p>
+                <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
+                    <div class="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl">
+                        <span>Makkah bo‘ylab yetkazish</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl">
+                        <span>Naqd / Karta orqali to‘lov</span>
                     </div>
                 </div>
-                <span id="openMapBadge" class="px-2.5 py-1.5 rounded-xl bg-[#D8A84E] text-[#08291E] text-[10.5px] font-extrabold shrink-0">
-                    Lokatsiya ↗
-                </span>
-            </a>
-        </header>
-
-        <!-- MAIN WOOD-FRAMED CREAM DASTARKHAN MENU BOARD -->
-        <main class="dastarkhan-board p-4 sm:p-5">
-
-            <!-- Search + Filter Bar Inside Board -->
-            <div class="space-y-3 mb-4">
-                <div class="relative">
-                    <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Taom nomini yozing (masalan: Osh, Manti, Somsa)..."
-                        class="w-full bg-white border-2 border-[#D8C3A3] focus:border-[#0E4632] rounded-2xl pl-10 pr-9 py-2.5 text-xs font-medium text-[#16241D] placeholder-stone-400 focus:outline-none transition shadow-xs">
-                    <svg class="w-4 h-4 text-[#7A4823] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
-                    </svg>
-                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200 text-stone-700 text-xs font-bold flex items-center justify-center">
-                        ✕
-                    </button>
-                </div>
-
-                <!-- Segmented Category Tabs (All + 3 Categories) -->
-                <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                    <!-- Rendered by JS -->
-                </div>
             </div>
+            <!-- Dekorativ doiralar -->
+            <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none"></div>
+            <div class="absolute right-10 -top-10 w-40 h-40 rounded-full bg-teal-400/10 blur-xl pointer-events-none"></div>
+        </div>
+    </section>
 
-            <!-- Editorial Menu List (Horizontal Showcase Cards with 3D White Plate Render) -->
-            <div id="menuFeed" class="space-y-3.5">
-                <!-- Rendered by JS -->
-            </div>
+    <!-- Kategoriyalar filtri -->
+    <section class="sticky top-16 z-20 bg-[#f8fafc]/95 backdrop-blur-md py-3 border-b border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-tabs">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-600 text-white shadow-sm">
+                Barchasi
+            </button>
+            <button onclick="filterCategory('quyuq')" data-cat="quyuq" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                Quyuq taomlar
+            </button>
+            <button onclick="filterCategory('suyuq')" data-cat="suyuq" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                Suyuq taomlar
+            </button>
+            <button onclick="filterCategory('somsa')" data-cat="somsa" class="cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                Issiq somsalar
+            </button>
+        </div>
+    </section>
 
-        </main>
-    </div>
+    <!-- Taomlar ro'yxati -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Taom kartochkalari JS orqali yuklanadi -->
+        </div>
+    </main>
 
-    <!-- Floating Bottom Order Dock -->
-    <div id="floatingCartDock" class="hidden fixed bottom-4 left-0 right-0 z-30 px-4 max-w-lg mx-auto animate-slide-up">
-        <button onclick="openCartModal()"
-            class="w-full bg-gradient-to-r from-[#0E4632] to-[#082B1E] text-white border-2 border-[#F2D388] rounded-2xl py-3.5 px-4 shadow-2xl flex items-center justify-between active:scale-[0.99] transition">
+    <!-- Mobil uchun pastki suzuvchi Savatcha paneli -->
+    <div id="mobile-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+        <button onclick="toggleCartModal(true)" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white p-4 rounded-2xl shadow-xl shadow-emerald-900/25 flex items-center justify-between font-bold transition">
             <div class="flex items-center gap-3">
-                <span id="dockItemCount" class="w-7 h-7 rounded-xl bg-[#F2D388] text-[#08291E] font-extrabold text-xs flex items-center justify-center">0</span>
-                <div class="text-left">
-                    <p id="dockTitle" class="text-xs font-extrabold tracking-wide text-white">Dasturxon savatchasi</p>
-                    <p id="dockSub" class="text-[10px] text-[#F2D388]">Buyurtmani rasmiylashtirish →</p>
-                </div>
+                <span id="mobile-cart-count" class="bg-white text-emerald-700 text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+                <span>Savatchani ko‘rish</span>
             </div>
-            <span id="dockTotalPrice" class="text-base font-extrabold text-[#F2D388]">0 SAR</span>
+            <span id="mobile-cart-total" class="text-base font-extrabold">0 SAR</span>
         </button>
     </div>
 
-    <!-- Interactive 3D Dish Preview Modal (Tap any 3D dish image to inspect!) -->
-    <div id="preview3DModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="w-full max-w-sm dastarkhan-board p-5 text-center space-y-3 relative animate-slide-up">
-            <button onclick="close3DPreview()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm flex items-center justify-center">
-                ✕
-            </button>
-            <span class="inline-block bg-[#0E4632] text-[#F2D388] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                3D KO'RINISH · OPPOQ TARELKA
-            </span>
-            <div class="w-56 h-56 mx-auto rounded-3xl overflow-hidden border-2 border-[#C89B5B] shadow-inner bg-[#2B170B]">
-                <img id="preview3DImg" src="" alt="3D Taom" class="w-full h-full object-cover">
-            </div>
-            <div>
-                <h3 id="preview3DName" class="text-lg font-extrabold text-[#16241D]">Osh</h3>
-                <p id="preview3DDesc" class="text-xs text-stone-600 mt-0.5">milliy palov • salat</p>
-                <p id="preview3DPrice" class="text-xl font-extrabold text-[#0E4632] mt-1.5">20 SAR</p>
-            </div>
-            <button id="preview3DAddBtn" class="w-full bg-[#0E4632] hover:bg-[#0B3828] text-[#F2D388] font-extrabold py-3 rounded-2xl text-xs tracking-wide transition">
-                + Savatga qo'shish
-            </button>
-        </div>
-    </div>
+    <!-- Savatcha va Buyurtma berish Modal oynasi -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Qoraytirilgan fon -->
+        <div onclick="toggleCartModal(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
 
-    <!-- Checkout Slide-Up Drawer -->
-    <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end justify-center">
-        <div class="w-full max-w-lg bg-[#FBF7EF] border-t-4 border-[#7A4823] rounded-t-[32px] p-5 max-h-[90vh] flex flex-col animate-slide-up shadow-2xl">
-            <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+        <!-- Modal kontenti -->
+        <div class="fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Modal sarlavhasi -->
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
                 <div>
-                    <h3 id="cartModalTitle" class="text-lg font-extrabold text-[#16241D]">Sizning buyurtmangiz</h3>
-                    <p class="text-xs font-semibold text-[#0E4632]">DASTURXON · Makkah</p>
+                    <h3 class="text-lg font-extrabold text-slate-900">Sizning buyurtmangiz</h3>
+                    <p class="text-xs text-slate-500">Ma'lumotlarni to‘ldiring va tasdiqlang</p>
                 </div>
-                <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center text-stone-800 font-bold">✕</button>
-            </div>
-
-            <div id="cartItemsList" class="overflow-y-auto py-3 space-y-2.5 flex-1 pr-1"></div>
-
-            <div class="pt-3 border-t border-stone-200 space-y-3">
-                <div class="grid grid-cols-2 gap-2 bg-stone-200/80 p-1 rounded-xl">
-                    <button id="delivBtn" onclick="setOrderType('delivery')" class="py-2 rounded-lg text-xs font-extrabold bg-[#0E4632] text-[#F2D388] transition">
-                        Yetkazib berish
-                    </button>
-                    <button id="pickupBtn" onclick="setOrderType('pickup')" class="py-2 rounded-lg text-xs font-bold text-stone-600 transition">
-                        Olib ketish
-                    </button>
-                </div>
-
-                <!-- Mijoz telefon raqami (Bog'lanish uchun) -->
-                <div>
-                    <input id="customerPhoneInput" type="tel" placeholder="Telefon raqamingiz (+966 5X XXX XXXX)..."
-                        class="w-full bg-white border-2 border-[#D8C3A3] rounded-xl px-3.5 py-2.5 text-xs font-medium text-[#16241D] focus:outline-none focus:border-[#0E4632]">
-                </div>
-
-                <div id="addressFieldGroup">
-                    <input id="hotelAddressInput" type="text" placeholder="Mehmonxona nomi yoki xona raqami (Makkah)..."
-                        class="w-full bg-white border-2 border-[#D8C3A3] rounded-xl px-3.5 py-2.5 text-xs text-[#16241D] focus:outline-none focus:border-[#0E4632]">
-                </div>
-
-                <div class="bg-white rounded-2xl p-3 border border-stone-200 space-y-1.5 text-xs">
-                    <div class="flex justify-between text-stone-600">
-                        <span id="subtotalLabel">Taomlar narxi:</span>
-                        <span id="cartSubtotalText" class="font-bold text-[#16241D]">0 SAR</span>
-                    </div>
-                    <div class="flex justify-between text-base font-extrabold pt-2 border-t border-stone-200 text-[#0E4632]">
-                        <span id="totalLabel">Jami to'lov:</span>
-                        <span id="finalTotalText">0 SAR</span>
-                    </div>
-                </div>
-
-                <button id="submitOrderBtn" onclick="submitOrder()" class="w-full bg-[#0E4632] hover:bg-[#093123] text-[#F2D388] py-3.5 rounded-2xl font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
-                    Buyurtmani tasdiqlash
+                <button onclick="toggleCartModal(false)" class="w-9 h-9 rounded-xl bg-slate-200/70 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">
+                    ✕
                 </button>
+            </div>
 
-                <!-- Restoran bilan bog'lanish bo'limi -->
-                <div class="bg-[#0E4632]/8 border border-[#0E4632]/20 rounded-2xl p-3 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <p id="contactBoxTitle" class="text-[11px] font-extrabold text-[#16241D]">Bog‘lanish uchun:</p>
-                        <p class="text-[11px] font-bold text-[#0E4632] truncate">+966 50 022 7893 · Batha Quraish</p>
+            <!-- Modal ichki qismi (skroll bo'ladigan) -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                
+                <!-- Tanlangan taomlar ro'yxati -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tanlangan taomlar</span>
+                        <button onclick="clearCart()" id="clear-cart-btn" class="text-xs font-semibold text-rose-600 hover:underline hidden">Tozalash</button>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <a href="tel:+966500227893" id="callDirectBtn"
-                           class="px-3 py-1.5 rounded-xl bg-[#0E4632] text-[#F2D388] text-[11px] font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition">
-                            <span>📞</span>
-                            <span id="callBtnText">Qo'ng'iroq</span>
-                        </a>
-                        <a href="https://t.me/dasturxon_milliy_makkah" target="_blank" rel="noopener noreferrer"
-                           class="px-3 py-1.5 rounded-xl bg-[#229ED9] text-white text-[11px] font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition">
-                            <span>✈️</span>
-                            <span>Telegram</span>
-                        </a>
+                    <div id="cart-items-container" class="space-y-3">
+                        <!-- Savatcha elementlari JS orqali chiqadi -->
                     </div>
                 </div>
+
+                <!-- Mijoz ma'lumotlari formasi -->
+                <form id="order-form" onsubmit="submitOrder(event)" class="space-y-4 pt-2 border-t border-slate-100">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Ismingiz *</label>
+                        <input type="text" id="cust-name" required placeholder="Masalan: Abdulloh" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon raqam (WhatsApp / Telegram) *</label>
+                        <input type="tel" id="cust-phone" required placeholder="+966 5X XXX XXXX yoki +998..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Mehmonxona nomi va xona raqami *</label>
+                        <input type="text" id="cust-address" required placeholder="Masalan: Voco Makkah, 412-xona" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Qo‘shimcha izoh (ixtiyoriy)</label>
+                        <textarea id="cust-note" rows="2" placeholder="Masalan: Achchiq bo‘lmasin, non qo‘shib bering..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition"></textarea>
+                    </div>
+
+                    <!-- Jami summa -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 flex items-center justify-between">
+                        <span class="text-sm font-semibold text-slate-600">Jami to‘lov:</span>
+                        <span id="modal-total-price" class="text-xl font-extrabold text-emerald-700">0 SAR</span>
+                    </div>
+
+                    <button type="submit" id="submit-order-btn" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
+                        <span>Buyurtmani tasdiqlash</span>
+                    </button>
+                </form>
+
             </div>
         </div>
     </div>
 
-    <!-- Order Confirmation Modal -->
-    <div id="orderSuccessModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="w-full max-w-xs dastarkhan-board p-6 text-center space-y-4 animate-slide-up">
-            <div class="w-16 h-16 rounded-full bg-[#0E4632] text-[#F2D388] mx-auto flex items-center justify-center text-2xl shadow-lg">
+    <!-- Xabarnoma (Toast / Message Box - alert() o'rniga) -->
+    <div id="toast-box" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 hidden transform transition-all duration-300">
+        <div id="toast-content" class="p-4 rounded-2xl shadow-xl border flex items-start gap-3 bg-white border-emerald-200">
+            <div id="toast-icon" class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold shrink-0">
                 ✓
             </div>
-            <div>
-                <h4 id="successTitle" class="text-lg font-extrabold text-[#16241D]">Buyurtmangiz qabul qilindi!</h4>
-                <p id="successDesc" class="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                    DASTURXON oshpazlari taomingizni tayyorlashni boshladi. Tez orada yetkazib beramiz!
-                </p>
+            <div class="flex-1">
+                <h4 id="toast-title" class="text-sm font-bold text-slate-900">Xabar</h4>
+                <p id="toast-message" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></p>
             </div>
-            <div class="bg-[#0E4632]/10 border border-[#0E4632]/25 rounded-xl p-2.5 text-xs text-[#0E4632] font-extrabold" id="orderReceiptSummary">
-                Buyurtma #1048 · 20 SAR
-            </div>
-            <div class="flex gap-2">
-                <a href="tel:+966500227893" id="successCallBtn" class="flex-1 bg-white border-2 border-[#0E4632] text-[#0E4632] py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1">
-                    📞 Bog'lanish
-                </a>
-                <button onclick="closeSuccessModal()" class="flex-1 bg-[#0E4632] text-[#F2D388] py-2.5 rounded-xl font-extrabold text-xs">
-                    Yaxshi
-                </button>
-            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
         </div>
     </div>
 
     <script>
-        // --- TRANSLATIONS ---
-        const translations = {
-            uz: {
-                heroSubtitle: "O‘zbek milliy taomlari · Issiq va halol dasturxon",
-                addressTitle: "Manzil: Makka, Batha Quraish",
-                addressSub: "9RGJ+QMV, Batha Quraish · Google Maps",
-                openMapBtn: "Lokatsiya ↗",
-                searchPlaceholder: "Taom nomini yozing (masalan: Osh, Manti, Somsa)...",
-                allTab: "Barchasi",
-                addBtn: "+ Qo'shish",
-                dockTitle: "Dasturxon savatchasi",
-                dockSub: "Buyurtmani rasmiylashtirish →",
-                cartTitle: "Sizning buyurtmangiz",
-                delivery: "Yetkazib berish",
-                pickup: "Olib ketish",
-                phonePlaceholder: "Telefon raqamingiz (+966 5X XXX XXXX)...",
-                addressPlaceholder: "Mehmonxona nomi yoki xona raqami (Makkah)...",
-                subtotal: "Taomlar narxi:",
-                total: "Jami to'lov:",
-                confirmOrder: "Buyurtmani tasdiqlash",
-                contactTitle: "Bog‘lanish uchun:",
-                callBtn: "Qo'ng'iroq",
-                successCallBtn: "📞 Bog'lanish",
-                successTitle: "Buyurtmangiz qabul qilindi!",
-                successDesc: "DASTURXON oshpazlari taomingizni tayyorlashni boshladi. Tez orada yetkazib beramiz!",
-                cats: {
-                    ovqatlar: "Quyuq ovqatlar",
-                    suyuq: "Suyuq taomlar",
-                    somsalar: "Somsa va Perashka"
-                }
-            },
-            ru: {
-                heroSubtitle: "Узбекская национальная кухня · Халяль дастархан",
-                addressTitle: "Адрес: Мекка, Батха Курайш",
-                addressSub: "9RGJ+QMV, Batha Quraish · Google Карты",
-                openMapBtn: "Локация ↗",
-                searchPlaceholder: "Поиск блюда (например: Плов, Манты, Самса)...",
-                allTab: "Все блюда",
-                addBtn: "+ В корзину",
-                dockTitle: "Ваш дастархан",
-                dockSub: "Оформить заказ →",
-                cartTitle: "Ваш заказ",
-                delivery: "Доставка",
-                pickup: "Самовывоз",
-                phonePlaceholder: "Ваш номер телефона (+966 5X XXX XXXX)...",
-                addressPlaceholder: "Название отеля или номер комнаты (Мекка)...",
-                subtotal: "Стоимость блюд:",
-                total: "Итого к оплате:",
-                confirmOrder: "Подтвердить заказ",
-                contactTitle: "Для связи:",
-                callBtn: "Позвонить",
-                successCallBtn: "📞 Связаться",
-                successTitle: "Ваш заказ принят!",
-                successDesc: "Повара DASTURXON уже начали готовить ваш заказ. Скоро доставим!",
-                cats: {
-                    ovqatlar: "Вторые блюда",
-                    suyuq: "Первые блюда",
-                    somsalar: "Самса и Пирожки"
-                }
-            }
-        };
+        // ==========================================
+        // TELEGRAM BOT SOZLAMALARI
+        // ==========================================
+        const TELEGRAM_BOT_TOKEN = "9018916529:AAGlgbPv55TuiXHdMhjqqjpbFyw-RelhRDA";
+        const TELEGRAM_CHAT_ID = "747495687";
 
-        // --- 3D WHITE PORCELAIN PLATE RENDERER (THREE.JS) ---
-        const dishImageCache = {};
-
-        function getDishImage(type) {
-            if (dishImageCache[type]) return dishImageCache[type];
-
-            const size = 360;
-            const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-            renderer.setSize(size, size);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.18;
-
-            const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x2b170b);
-
-            const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-            camera.position.set(0, 5.2, 4.2);
-            camera.lookAt(0, 0.15, 0);
-
-            scene.add(new THREE.AmbientLight(0xfff7eb, 0.65));
-
-            const keyLight = new THREE.DirectionalLight(0xffffff, 1.18);
-            keyLight.position.set(3.4, 6.4, 3.8);
-            keyLight.castShadow = true;
-            keyLight.shadow.mapSize.width = 512;
-            keyLight.shadow.mapSize.height = 512;
-            scene.add(keyLight);
-
-            const rimLight = new THREE.DirectionalLight(0xffe4b5, 0.45);
-            rimLight.position.set(-4, 4, -3);
-            scene.add(rimLight);
-
-            // Wooden Table Base
-            const table = new THREE.Mesh(
-                new THREE.PlaneGeometry(16, 16),
-                new THREE.MeshStandardMaterial({ color: 0x3b200e, roughness: 0.85 })
-            );
-            table.rotation.x = -Math.PI / 2;
-            table.receiveShadow = true;
-            scene.add(table);
-
-            const mat = (color, roughness = 0.45, metalness = 0.05) =>
-                new THREE.MeshStandardMaterial({ color, roughness, metalness });
-
-            // Three.js r128-compatible capsule geometry helper
-            const makeCapsule = (radius, length, capSubdivisions = 8, radialSegments = 16) => {
-                if (THREE.CapsuleGeometry) {
-                    return new THREE.CapsuleGeometry(radius, length, capSubdivisions, radialSegments);
-                }
-                const pts = [];
-                const half = length / 2;
-                for (let i = 0; i <= capSubdivisions; i++) {
-                    const a = -Math.PI / 2 + (i / capSubdivisions) * (Math.PI / 2);
-                    pts.push(new THREE.Vector2(Math.cos(a) * radius, -half + Math.sin(a) * radius));
-                }
-                for (let i = 0; i <= capSubdivisions; i++) {
-                    const a = (i / capSubdivisions) * (Math.PI / 2);
-                    pts.push(new THREE.Vector2(Math.cos(a) * radius, half + Math.sin(a) * radius));
-                }
-                return new THREE.LatheGeometry(pts, radialSegments);
-            };
-
-            const addMesh = (geo, material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
-                const m = new THREE.Mesh(geo, material);
-                m.position.set(x, y, z);
-                m.rotation.set(rx, ry, rz);
-                m.castShadow = true;
-                m.receiveShadow = true;
-                scene.add(m);
-                return m;
-            };
-
-            const isBowl = ['lagmon', 'mastava', 'shorva'].includes(type);
-
-            if (isBowl) {
-                const bowlPts = [
-                    new THREE.Vector2(0, 0.02),
-                    new THREE.Vector2(0.85, 0.04),
-                    new THREE.Vector2(1.42, 0.42),
-                    new THREE.Vector2(1.62, 0.82),
-                    new THREE.Vector2(1.52, 0.84),
-                    new THREE.Vector2(1.30, 0.44),
-                    new THREE.Vector2(0, 0.14)
-                ];
-                addMesh(new THREE.LatheGeometry(bowlPts, 48), mat(0xffffff, 0.15, 0.05));
-            } else {
-                const platePts = [
-                    new THREE.Vector2(0, 0.02),
-                    new THREE.Vector2(1.25, 0.03),
-                    new THREE.Vector2(1.78, 0.24),
-                    new THREE.Vector2(1.82, 0.27),
-                    new THREE.Vector2(1.22, 0.10),
-                    new THREE.Vector2(0, 0.09)
-                ];
-                addMesh(new THREE.LatheGeometry(platePts, 48), mat(0xffffff, 0.13, 0.05));
-            }
-
-            if (type === 'osh') {
-                const riceGeo = new THREE.SphereGeometry(1.12, 32, 24);
-                riceGeo.scale(1, 0.44, 1);
-                addMesh(riceGeo, mat(0xd98a2b, 0.65), 0, 0.18, 0);
-                for (let i = 0; i < 16; i++) {
-                    const a = (i / 16) * Math.PI * 2;
-                    const r = 0.4 + (i % 3) * 0.22;
-                    addMesh(new THREE.BoxGeometry(0.18, 0.05, 0.06), mat(0xf4a81d, 0.5), Math.cos(a) * r, 0.48, Math.sin(a) * r, 0.2, a, 0);
-                }
-                addMesh(new THREE.DodecahedronGeometry(0.22, 1), mat(0x5a2812, 0.55), -0.32, 0.56, 0.12);
-                addMesh(new THREE.DodecahedronGeometry(0.24, 1), mat(0x693016, 0.55), 0.28, 0.56, -0.08);
-                addMesh(new THREE.DodecahedronGeometry(0.20, 1), mat(0x4d200d, 0.55), 0.05, 0.60, 0.26);
-                addMesh(new THREE.SphereGeometry(0.16, 16, 16), mat(0xfcf7eb, 0.45), 0, 0.68, -0.18);
-                addMesh(new THREE.SphereGeometry(0.11, 14, 14), mat(0xffffff, 0.3), -0.58, 0.44, 0.35);
-                addMesh(new THREE.SphereGeometry(0.11, 14, 14), mat(0xffffff, 0.3), 0.58, 0.44, 0.32);
-            } else if (type === 'jarkob') {
-                addMesh(new THREE.CylinderGeometry(1.08, 1.02, 0.08, 32), mat(0xb8431c, 0.3), 0, 0.13, 0);
-                [[-0.45, 0.28, -0.25], [0.42, 0.30, -0.20], [-0.35, 0.28, 0.38], [0.38, 0.28, 0.35], [0, 0.36, 0.05]].forEach(([x, y, z], idx) => {
-                    const g = new THREE.SphereGeometry(0.28, 18, 14);
-                    g.scale(1.2, 0.75, 0.95);
-                    addMesh(g, mat(idx % 2 === 0 ? 0xc86419 : 0xf2b938, 0.42), x, y, z, 0, idx, 0);
-                });
-            } else if (type === 'bistrogen') {
-                const pur = new THREE.SphereGeometry(0.65, 24, 18);
-                pur.scale(1.1, 0.55, 1.0);
-                addMesh(pur, mat(0xf7e39c, 0.55), -0.42, 0.24, 0.08);
-                addMesh(new THREE.CylinderGeometry(0.68, 0.65, 0.12, 24), mat(0xd2b48c, 0.32), 0.35, 0.18, -0.05);
-                for (let i = 0; i < 7; i++) {
-                    addMesh(makeCapsule(0.07, 0.34, 6, 10), mat(0x5c2e18, 0.45), 0.15 + (i % 3) * 0.22, 0.27, -0.35 + i * 0.11, 0.2, i * 0.6, Math.PI / 2);
-                }
-            } else if (type === 'honim') {
-                for (let i = -1; i <= 1; i++) {
-                    const roll = addMesh(new THREE.CylinderGeometry(0.20, 0.20, 1.55, 20), mat(0xf4e6ca, 0.5), 0, 0.26, i * 0.44, 0, 0, Math.PI / 2);
-                    roll.scale.set(0.72, 1, 1.15);
-                    addMesh(new THREE.CylinderGeometry(0.06, 0.06, 1.35, 12), mat(0xc62828, 0.35), 0, 0.39, i * 0.44, 0, 0, Math.PI / 2);
-                }
-            } else if (type === 'manti') {
-                [[-0.48, -0.35], [0.48, -0.35], [0, 0.02], [-0.50, 0.42], [0.50, 0.42]].forEach(([x, z]) => {
-                    const dome = new THREE.SphereGeometry(0.32, 24, 18);
-                    dome.scale(1.05, 0.72, 0.95);
-                    addMesh(dome, mat(0xf7ebd2, 0.48), x, 0.22, z);
-                    addMesh(new THREE.TorusGeometry(0.18, 0.035, 8, 20), mat(0xe3cfa6, 0.5), x, 0.32, z, Math.PI / 2, 0, 0);
-                });
-                addMesh(new THREE.SphereGeometry(0.06, 10, 10), mat(0x2e7d32, 0.6), 0, 0.45, 0.02);
-            } else if (type === 'adbevnoy') {
-                const cutlet = new THREE.CylinderGeometry(0.68, 0.72, 0.16, 28);
-                cutlet.scale(1.25, 1, 0.85);
-                addMesh(cutlet, mat(0xd67c24, 0.52), -0.22, 0.20, 0.08, 0, 0.35, 0);
-                const rice = new THREE.SphereGeometry(0.42, 20, 16);
-                rice.scale(1, 0.65, 1);
-                addMesh(rice, mat(0xffffff, 0.55), 0.58, 0.24, -0.22);
-                addMesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 16), mat(0xe53935, 0.35), 0.48, 0.15, 0.42);
-                addMesh(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 16), mat(0x43a047, 0.35), 0.72, 0.15, 0.32);
-            } else if (type === 'moshkichiri') {
-                const mound = new THREE.SphereGeometry(1.02, 28, 20);
-                mound.scale(1, 0.45, 1);
-                addMesh(mound, mat(0x7c7a4c, 0.68), 0, 0.18, 0);
-                addMesh(new THREE.DodecahedronGeometry(0.20, 1), mat(0x5c2c16, 0.5), -0.22, 0.52, 0.12);
-                addMesh(new THREE.DodecahedronGeometry(0.22, 1), mat(0x6e351c, 0.5), 0.24, 0.50, -0.10);
-                addMesh(new THREE.SphereGeometry(0.08, 10, 10), mat(0x2e7d32, 0.55), 0, 0.62, 0);
-            } else if (type === 'qanot') {
-                const rice = new THREE.SphereGeometry(0.48, 22, 16);
-                rice.scale(1, 0.62, 1);
-                addMesh(rice, mat(0xfffdf9, 0.55), 0.52, 0.24, -0.18);
-                [-0.30, 0.22].forEach((z, idx) => {
-                    const wing = makeCapsule(0.19, 0.62, 10, 16);
-                    addMesh(wing, mat(0xc85e18, 0.38), -0.35, 0.25, z, 0.1, idx * 0.3, Math.PI / 2.2);
-                });
-                addMesh(new THREE.SphereGeometry(0.14, 12, 12), mat(0xe53935, 0.35), 0.42, 0.20, 0.44);
-            } else if (type === 'dolma') {
-                for (let i = -1; i <= 1; i++) {
-                    addMesh(makeCapsule(0.13, 0.48, 8, 14), mat(0x496e34, 0.45), -0.45, 0.22, i * 0.36, 0, 0.25, Math.PI / 2);
-                }
-                [-0.25, 0.28].forEach((z) => {
-                    addMesh(makeCapsule(0.21, 0.44, 10, 16), mat(0xd5e2a3, 0.5), 0.46, 0.26, z, 0, -0.2, Math.PI / 2);
-                });
-                addMesh(new THREE.CylinderGeometry(0.24, 0.20, 0.16, 20), mat(0xffffff, 0.25), 0, 0.18, 0);
-            } else if (type === 'lagmon') {
-                addMesh(new THREE.CylinderGeometry(1.36, 1.15, 0.45, 36), mat(0xb5381b, 0.25), 0, 0.42, 0);
-                for (let i = 0; i < 6; i++) {
-                    addMesh(new THREE.TorusGeometry(0.45 + i * 0.11, 0.045, 8, 28), mat(0xf6e2a6, 0.45), 0, 0.65, 0, Math.PI / 2 + (i % 2) * 0.12, i * 0.5, 0);
-                }
-                addMesh(new THREE.DodecahedronGeometry(0.17, 1), mat(0x5c2914, 0.5), -0.28, 0.68, 0.15);
-                addMesh(new THREE.DodecahedronGeometry(0.17, 1), mat(0x5c2914, 0.5), 0.30, 0.68, -0.15);
-            } else if (type === 'mastava') {
-                addMesh(new THREE.CylinderGeometry(1.36, 1.15, 0.45, 36), mat(0xc74a24, 0.25), 0, 0.42, 0);
-                addMesh(new THREE.CylinderGeometry(0.36, 0.32, 0.06, 24), mat(0xffffff, 0.3), 0, 0.65, 0);
-                addMesh(new THREE.SphereGeometry(0.06, 10, 10), mat(0x2e7d32, 0.55), 0, 0.69, 0);
-            } else if (type === 'shorva') {
-                addMesh(new THREE.CylinderGeometry(1.36, 1.15, 0.45, 36), mat(0xe3a536, 0.22), 0, 0.42, 0);
-                addMesh(new THREE.SphereGeometry(0.24, 16, 14), mat(0xf5d061, 0.45), -0.36, 0.62, -0.18);
-                addMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 16), mat(0xe67e22, 0.45), 0.38, 0.62, -0.14);
-                addMesh(new THREE.DodecahedronGeometry(0.26, 1), mat(0x6e351a, 0.52), 0.02, 0.64, 0.24);
-            } else if (type === 'somsa_gosht') {
-                const tri = new THREE.CylinderGeometry(0.95, 1.05, 0.44, 3);
-                addMesh(tri, mat(0xdc8429, 0.48), 0, 0.32, 0.08, 0, Math.PI / 6, 0);
-                for (let i = 0; i < 9; i++) {
-                    addMesh(new THREE.SphereGeometry(0.025, 8, 8), mat(0x1f1209, 0.6), (Math.random() - 0.5) * 0.55, 0.55, (Math.random() - 0.5) * 0.55);
-                }
-            } else if (type === 'somsa_tovuq') {
-                const cres = new THREE.TorusGeometry(0.68, 0.28, 16, 28, Math.PI * 1.15);
-                cres.scale(1.15, 0.65, 1);
-                addMesh(cres, mat(0xe09e34, 0.45), 0, 0.28, 0.22, Math.PI / 2, 0, -Math.PI * 0.08);
-            } else if (type === 'somsa_qovoq') {
-                const round = new THREE.SphereGeometry(0.84, 28, 20);
-                round.scale(1, 0.48, 1);
-                addMesh(round, mat(0xe28d28, 0.46), 0, 0.28, 0);
-                addMesh(new THREE.TorusGeometry(0.18, 0.04, 10, 20), mat(0xc46e16, 0.5), 0, 0.66, 0, Math.PI / 2, 0, 0);
-            } else if (type === 'somsa_kartoshka') {
-                const rect = new THREE.BoxGeometry(1.32, 0.42, 1.05);
-                addMesh(rect, mat(0xdfa136, 0.48), 0, 0.30, 0, 0, 0.15, 0);
-            } else if (type === 'perashka') {
-                [[-0.45, -0.34, -0.25], [0.46, -0.05, 0.3], [-0.22, 0.42, -0.1]].forEach(([x, z, rot]) => {
-                    const p = makeCapsule(0.22, 0.68, 12, 18);
-                    p.scale(0.85, 1, 1.15);
-                    addMesh(p, mat(0xc9681c, 0.42), x, 0.26, z, 0, rot, Math.PI / 2);
-                });
-            }
-
-            renderer.render(scene, camera);
-            const dataUrl = renderer.domElement.toDataURL('image/png');
-            renderer.dispose();
-            dishImageCache[type] = dataUrl;
-            return dataUrl;
-        }
-
-        const categories = [
-            { id: 'ovqatlar', icon: '🥘' },
-            { id: 'suyuq', icon: '🍲' },
-            { id: 'somsalar', icon: '🥐' }
-        ];
-
+        // ==========================================
+        // TAOMLAR RO'YXATI (Stikerlarsiz, toza holda)
+        // ==========================================
         const menuItems = [
-            { id: 1, category: 'ovqatlar', name: 'Osh 🍚', price: 20, subtitle: 'milliy palov • salat', image: getDishImage('osh') },
-            { id: 2, category: 'ovqatlar', name: 'Tovuq jarkob 🥘', price: 15, subtitle: 'tovuq go\'shti • kartoshka', image: getDishImage('jarkob') },
-            { id: 3, category: 'ovqatlar', name: 'Bistrogin 🍲', price: 20, subtitle: 'qovurilgan go\'sht • fri kartoshka • salat', image: '5257998667594017578_121.jpg', fallbackType: 'bistrogen' },
-            { id: 4, category: 'ovqatlar', name: 'Honim 🥟', price: 10, subtitle: 'maxsus qayla • ko\'kat', image: getDishImage('honim') },
-            { id: 5, category: 'ovqatlar', name: 'Manti 🥟', price: 20, subtitle: 'qo\'y go\'shti • ko\'katli smetana', image: '5260395121906230660_121.jpg', fallbackType: 'manti' },
-            { id: 6, category: 'ovqatlar', name: 'Adbevnoy kuritsa 🍗', price: 20, subtitle: 'qovurilgan tovuq • garnir', image: getDishImage('adbevnoy') },
-            { id: 7, category: 'ovqatlar', name: 'Moshkichiri 🧆', price: 15, subtitle: 'mosh • no\'xat • qiyma go\'sht', image: '5257998667594017579_121.jpg', fallbackType: 'moshkichiri' },
-            { id: 8, category: 'ovqatlar', name: 'Tovuq qanoti + garnir 🍗🍚', price: 15, subtitle: 'qizarib pishgan qanot • guruch', image: getDishImage('qanot') },
-            { id: 9, category: 'ovqatlar', name: "Tok do'lma 🥬", price: 20, subtitle: 'uzum bargi • smetana', image: getDishImage('dolma') },
-            { id: 10, category: 'suyuq', name: "Lag'mon Uyg'ur 🍝", price: 20, subtitle: 'cho\'zma xamir • go\'sht • sabzavotlar', image: '67d033d94e353.jpg', fallbackType: 'lagmon' },
-            { id: 18, category: 'ovqatlar', name: "Qovurma lag'mon 🍝", price: 20, subtitle: 'qovurilgan lag\'mon • mol go\'shti', image: '67d033d94e353 (1).jpg', fallbackType: 'lagmon' },
-            { id: 11, category: 'suyuq', name: 'Mastava 🍲', price: 10, subtitle: 'qatiq • ko\'katlar', image: getDishImage('mastava') },
-            { id: 12, category: 'suyuq', name: "Sho'rva 🍲", price: 20, subtitle: 'go\'shtli • sabzavotli', image: getDishImage('shorva') },
-            { id: 13, category: 'somsalar', name: "Go'shtli somsa 🥩", price: 3, subtitle: 'uchburchak tandir somsa', image: getDishImage('somsa_gosht') },
-            { id: 14, category: 'somsalar', name: 'Tovuqli somsa 🍗', price: 3, subtitle: 'o\'rama / yarim oy somsa', image: getDishImage('somsa_tovuq') },
-            { id: 15, category: 'somsalar', name: 'Qovoqli somsa 🎃', price: 2, subtitle: 'dumaloq shaklli somsa', image: getDishImage('somsa_qovoq') },
-            { id: 16, category: 'somsalar', name: 'Kartoshkali somsa 🥔', price: 2, subtitle: 'to\'rtburchak qatlama somsa', image: getDishImage('somsa_kartoshka') },
-            { id: 17, category: 'somsalar', name: 'Perashka (3 tasi) 🥔', price: 5, subtitle: '3 dona kartoshkali perashka', image: getDishImage('perashka') }
+            {
+                id: 1,
+                name: "Bistrogin",
+                category: "quyuq",
+                price: 20,
+                weight: "1 porsiya",
+                desc: "Mayin qovurilgan go‘sht bo‘laklari qaymoqli sous va garnir bilan.",
+                popular: true
+            },
+            {
+                id: 2,
+                name: "Go‘sht say",
+                category: "quyuq",
+                price: 20,
+                weight: "1 porsiya",
+                desc: "Sabzavotlar va maxsus ziravorlar bilan baland olovda qovurilgan go‘sht.",
+                popular: true
+            },
+            {
+                id: 3,
+                name: "Qovurma lag‘mon",
+                category: "quyuq",
+                price: 20,
+                weight: "1 porsiya",
+                desc: "Qo‘lda cho‘zilgan xamir, lahm go‘sht va sabzavotlar bilan qovurilgan.",
+                popular: true
+            },
+            {
+                id: 4,
+                name: "Lag‘mon",
+                category: "suyuq",
+                price: 20,
+                weight: "1 porsiya",
+                desc: "Boy ta'mli quyuq qaylali an'anaviy uyg‘ur-o‘zbek lag‘moni.",
+                popular: false
+            },
+            {
+                id: 5,
+                name: "Xonim",
+                category: "quyuq",
+                price: 10,
+                weight: "1 porsiya",
+                desc: "Bug‘da pishirilgan yupqa xamirli xonim, maxsus pomidor sousi bilan.",
+                popular: false
+            },
+            {
+                id: 6,
+                name: "Tovuq jarkob",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Tovuq go‘shti va kartoshka bilan qovurilgan mazali uy taomi.",
+                popular: false
+            },
+            {
+                id: 7,
+                name: "Tovuq qanotchalari",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Qarsildoq qilib qovurilgan mazali tovuq qanotchalari.",
+                popular: false
+            },
+            {
+                id: 8,
+                name: "Tovuq qanoti + garnir",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Qovurilgan tovuq qanotchalari guruch yoki kartoshka garniri bilan.",
+                popular: false
+            },
+            {
+                id: 9,
+                name: "Otbivnoy kuritsa",
+                category: "quyuq",
+                price: 20,
+                weight: "1 porsiya",
+                desc: "Yumshoq qilib pishirilgan tovuq filesi garnir bilan.",
+                popular: false
+            },
+            {
+                id: 10,
+                name: "Nagets + garnir",
+                category: "quyuq",
+                price: 10,
+                weight: "1 porsiya",
+                desc: "Qarsildoq tovuq nagetslari va mazali garnir.",
+                popular: false
+            },
+            {
+                id: 11,
+                name: "Moshkichiri",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Mosh, guruch va go‘shtdan tayyorlangan to‘yimli milliy taom.",
+                popular: false
+            },
+            {
+                id: 12,
+                name: "Tok do‘lma + karam do‘lma",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Uzum bargi va karamga o‘ralgan qiymali do‘lmalar assortisi.",
+                popular: false
+            },
+            {
+                id: 13,
+                name: "Bifshteks",
+                category: "quyuq",
+                price: 15,
+                weight: "1 porsiya",
+                desc: "Shirali mol go‘shti kotleti tuxum va garnir bilan.",
+                popular: false
+            },
+            {
+                id: 14,
+                name: "Sho‘rva",
+                category: "suyuq",
+                price: 20,
+                weight: "1 kosa",
+                desc: "Yirik go‘sht bo‘laklari va sabzavotlar bilan qaynatilgan shifobaxsh sho‘rva.",
+                popular: true
+            },
+            {
+                id: 15,
+                name: "Teftel sho‘rva",
+                category: "suyuq",
+                price: 13,
+                weight: "1 kosa",
+                desc: "Yumshoq go‘shtli teftellar va sabzavotli yengil sho‘rva.",
+                popular: false
+            },
+            {
+                id: 16,
+                name: "Mastava",
+                category: "suyuq",
+                price: 10,
+                weight: "1 kosa",
+                desc: "Guruchli va qatiqli issiq milliy suyuq taom.",
+                popular: false
+            },
+            {
+                id: 17,
+                name: "Go‘shtli somsa",
+                category: "somsa",
+                price: 3,
+                weight: "1 dona",
+                desc: "To‘g‘ralgan go‘sht va dumba yog‘i solib pishirilgan issiq somsa.",
+                popular: true
+            },
+            {
+                id: 18,
+                name: "Tovuqli somsa",
+                category: "somsa",
+                price: 3,
+                weight: "1 dona",
+                desc: "Ziravorlangan tovuq go‘shti solingan qatlama somsa.",
+                popular: false
+            },
+            {
+                id: 19,
+                name: "Kartoshkali somsa",
+                category: "somsa",
+                price: 2,
+                weight: "1 dona",
+                desc: "Mayin kartoshka va piyozli issiq somsa.",
+                popular: false
+            },
+            {
+                id: 20,
+                name: "Qovoqli somsa",
+                category: "somsa",
+                price: 2,
+                weight: "1 dona",
+                desc: "Shirin qovoq solib pishirilgan parhez somsa.",
+                popular: false
+            },
+            {
+                id: 21,
+                name: "Mini somsa (25 dona)",
+                category: "somsa",
+                price: 15,
+                weight: "25 dona",
+                desc: "Bir porsiyada 25 dona issiq mini somsalar to‘plami.",
+                popular: true
+            }
         ];
 
-        let state = {
-            selectedCategory: 'all',
-            searchQuery: '',
-            lang: 'uz',
-            cart: {},
-            orderType: 'delivery'
-        };
+        // Savatcha holati (id -> miqdor)
+        let cart = {};
+        let currentCategory = 'all';
 
+        // Sahifa yuklanganda menyuni chizish
         document.addEventListener('DOMContentLoaded', () => {
-            renderCategoryTabs();
-            renderMenuFeed();
-            updateTexts();
+            renderMenu();
+            updateCartUI();
         });
 
-        function setLanguage(langCode) {
-            state.lang = langCode;
-            ['uz', 'ru'].forEach(code => {
-                const btn = document.getElementById(`btn-lang-${code}`);
-                if (code === langCode) {
-                    btn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D8A84E] text-[#08291E] transition';
+        // Kategoriya bo'yicha filtrlash
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "cat-btn active whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-600 text-white shadow-sm";
                 } else {
-                    btn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white/75 hover:text-white transition';
+                    btn.className = "cat-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200";
                 }
             });
-            updateTexts();
-            renderCategoryTabs();
-            renderMenuFeed();
-            updateCartUI();
+
+            renderMenu();
         }
 
-        function updateTexts() {
-            const t = translations[state.lang];
-            document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
-            document.getElementById('addressTitleText').textContent = t.addressTitle;
-            document.getElementById('addressSubText').textContent = t.addressSub;
-            document.getElementById('openMapBadge').textContent = t.openMapBtn;
-            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-            document.getElementById('dockTitle').textContent = t.dockTitle;
-            document.getElementById('dockSub').textContent = t.dockSub;
-            document.getElementById('cartModalTitle').textContent = t.cartTitle;
-            document.getElementById('delivBtn').textContent = t.delivery;
-            document.getElementById('pickupBtn').textContent = t.pickup;
-            document.getElementById('customerPhoneInput').placeholder = t.phonePlaceholder;
-            document.getElementById('hotelAddressInput').placeholder = t.addressPlaceholder;
-            document.getElementById('subtotalLabel').textContent = t.subtotal;
-            document.getElementById('totalLabel').textContent = t.total;
-            document.getElementById('submitOrderBtn').textContent = t.confirmOrder;
-            document.getElementById('contactBoxTitle').textContent = t.contactTitle;
-            document.getElementById('callBtnText').textContent = t.callBtn;
-            document.getElementById('successCallBtn').textContent = t.successCallBtn;
-            document.getElementById('successTitle').textContent = t.successTitle;
-            document.getElementById('successDesc').textContent = t.successDesc;
-        }
+        // Taom kartochkalarini ekranga chiqarish (Stikerlarsiz)
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = currentCategory === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === currentCategory);
 
-        function selectCategoryTab(catId) {
-            state.selectedCategory = catId;
-            renderCategoryTabs();
-            renderMenuFeed();
-        }
-
-        function handleSearch(val) {
-            state.searchQuery = val.trim().toLowerCase();
-            const clearBtn = document.getElementById('clearSearchBtn');
-            if (state.searchQuery.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
-            renderMenuFeed();
-        }
-
-        function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            handleSearch('');
-        }
-
-        function renderCategoryTabs() {
-            const t = translations[state.lang];
-            const tabs = document.getElementById('categoryTabs');
-            const allList = [{ id: 'all', icon: '✦', label: t.allTab }, ...categories.map(c => ({ id: c.id, icon: c.icon, label: t.cats[c.id] }))];
-
-            tabs.innerHTML = allList.map(tab => {
-                const active = state.selectedCategory === tab.id;
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
                 return `
-                    <button onclick="selectCategoryTab('${tab.id}')"
-                        class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition shrink-0 ${
-                            active
-                            ? 'bg-[#0E4632] text-[#F2D388] shadow-md border border-[#D8A84E]'
-                            : 'bg-white text-[#16241D] border border-[#D8C3A3] hover:bg-amber-50'
-                        }">
-                        <span>${tab.icon}</span>
-                        <span>${tab.label}</span>
-                    </button>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${item.weight}</span>
+                                ${item.popular ? `<span class="text-xs font-bold text-amber-800 bg-amber-100/90 px-2.5 py-1 rounded-lg">Xit taom</span>` : ''}
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">${item.name}</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">${item.desc}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-lg font-extrabold text-slate-900">${item.price}</span>
+                                <span class="text-xs font-bold text-emerald-600">SAR</span>
+                            </div>
+
+                            ${qty === 0 ? `
+                                <button onclick="changeQty(${item.id}, 1)" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs transition active:scale-95">
+                                    + Qo‘shish
+                                </button>
+                            ` : `
+                                <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                                    <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded-lg bg-white text-slate-700 font-bold shadow-sm hover:bg-slate-50 active:scale-95 transition">−</button>
+                                    <span class="w-6 text-center text-sm font-extrabold text-slate-900">${qty}</span>
+                                    <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold shadow-sm hover:bg-emerald-700 active:scale-95 transition">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
                 `;
             }).join('');
         }
 
-        function renderMenuFeed() {
-            const t = translations[state.lang];
-            const feed = document.getElementById('menuFeed');
+        // Savatchadagi taom sonini o'zgartirish
+        function changeQty(id, delta) {
+            const current = cart[id] || 0;
+            const next = current + delta;
 
-            const filtered = menuItems.filter(item => {
-                const matchesCat = state.selectedCategory === 'all' || item.category === state.selectedCategory;
-                const matchesSearch = !state.searchQuery ||
-                    item.name.toLowerCase().includes(state.searchQuery) ||
-                    item.subtitle.toLowerCase().includes(state.searchQuery);
-                return matchesCat && matchesSearch;
-            });
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+            }
 
-            if (filtered.length === 0) {
-                feed.innerHTML = `
-                    <div class="text-center py-10 bg-white rounded-2xl border border-[#D8C3A3]">
-                        <p class="text-sm font-bold text-stone-700">Taom topilmadi</p>
-                        <button onclick="clearSearch()" class="mt-2.5 px-4 py-1.5 rounded-xl bg-[#0E4632] text-[#F2D388] text-xs font-bold">Barchasini ko'rish</button>
+            renderMenu();
+            updateCartUI();
+        }
+
+        // Savatchani tozalash
+        function clearCart() {
+            cart = {};
+            renderMenu();
+            updateCartUI();
+        }
+
+        // Savatcha hisob-kitoblari va UI yangilash
+        function updateCartUI() {
+            let totalCount = 0;
+            let totalPrice = 0;
+            const container = document.getElementById('cart-items-container');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const itemsHtml = [];
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const item = menuItems.find(m => m.id === Number(idStr));
+                if (!item) continue;
+
+                totalCount += qty;
+                const itemTotal = item.price * qty;
+                totalPrice += itemTotal;
+
+                itemsHtml.push(`
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                            <p class="text-xs text-slate-500">${item.price} SAR × ${qty} = <span class="font-bold text-emerald-700">${itemTotal} SAR</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+                            <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200">−</button>
+                            <span class="w-5 text-center text-xs font-extrabold">${qty}</span>
+                            <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">+</button>
+                        </div>
+                    </div>
+                `);
+            }
+
+            document.getElementById('header-cart-count').textContent = totalCount;
+            document.getElementById('mobile-cart-count').textContent = totalCount;
+            document.getElementById('mobile-cart-total').textContent = `${totalPrice} SAR`;
+            document.getElementById('modal-total-price').textContent = `${totalPrice} SAR`;
+
+            const mobileBar = document.getElementById('mobile-cart-bar');
+            if (totalCount > 0) {
+                mobileBar.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+                container.innerHTML = itemsHtml.join('');
+            } else {
+                mobileBar.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                        <p class="text-sm font-semibold text-slate-600">Savatchangiz hozircha bo‘sh</p>
+                        <p class="text-xs text-slate-400 mt-1">Buyurtma berish uchun menyudan taom tanlang</p>
                     </div>
                 `;
+            }
+        }
+
+        // Modal oynani ochish/yopish
+        function toggleCartModal(show) {
+            const modal = document.getElementById('cart-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Maxsus xabarnoma (Toast) ko'rsatish
+        let toastTimeout;
+        function showToast(title, message, isError = false) {
+            const box = document.getElementById('toast-box');
+            const content = document.getElementById('toast-content');
+            const icon = document.getElementById('toast-icon');
+            
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            if (isError) {
+                content.className = "p-4 rounded-2xl shadow-xl border flex items-start gap-3 bg-white border-rose-200";
+                icon.className = "w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold shrink-0";
+                icon.textContent = "!";
+            } else {
+                content.className = "p-4 rounded-2xl shadow-xl border flex items-start gap-3 bg-white border-emerald-200";
+                icon.className = "w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold shrink-0";
+                icon.textContent = "✓";
+            }
+
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast-box').classList.add('hidden');
+        }
+
+        // Buyurtmani Telegram botga yuborish
+        async function submitOrder(event) {
+            event.preventDefault();
+
+            const cartEntries = Object.entries(cart);
+            if (cartEntries.length === 0) {
+                showToast("Savatcha bo‘sh", "Iltimos, avval kamida bitta taom tanlang.", true);
                 return;
             }
 
-            feed.innerHTML = filtered.map(item => {
-                const qty = state.cart[item.id] || 0;
-                const catLabel = t.cats[item.category];
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const note = document.getElementById('cust-note').value.trim();
 
-                return `
-                    <article class="dish-wood-platter p-3 flex items-center gap-3.5">
-                        <!-- 3D Plate Thumbnail (Tap to enlarge) -->
-                        <div onclick="open3DPreview(${item.id})" class="relative w-24 h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-[#C89B5B] bg-[#2B170B] cursor-pointer group shadow-sm">
-                            <img src="${item.image}" onerror="if('${item.fallbackType || ''}') this.src=getDishImage('${item.fallbackType || ''}')" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            ${!item.fallbackType ? `<span class="absolute bottom-1 right-1 bg-black/65 text-[#F2D388] text-[8.5px] font-bold px-1.5 py-0.5 rounded-md backdrop-blur-xs">3D</span>` : ''}
-                        </div>
+            const submitBtn = document.getElementById('submit-order-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Yuborilmoqda...</span>`;
 
-                        <!-- Dish Editorial Info + Price & Add Control -->
-                        <div class="flex-1 min-w-0 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-[#7A4823]">
-                                    ${catLabel}
-                                </span>
-                                <h3 class="font-extrabold text-[15px] text-[#16241D] leading-snug truncate">
-                                    ${item.name}
-                                </h3>
-                                <p class="text-[11.5px] text-stone-500 mt-0.5 line-clamp-1">
-                                    ${item.subtitle}
-                                </p>
-                            </div>
+            let orderLines = [];
+            let totalPrice = 0;
 
-                            <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-stone-100">
-                                <span class="text-base font-extrabold text-[#0E4632]">
-                                    ${item.price} <span class="text-xs font-bold">SAR</span>
-                                </span>
-
-                                ${qty === 0 ? `
-                                    <button onclick="addToCart(${item.id})"
-                                        class="bg-[#0E4632] hover:bg-[#0A3525] text-[#F2D388] px-3.5 py-1.5 rounded-xl text-xs font-extrabold shadow-xs active:scale-95 transition">
-                                        ${t.addBtn}
-                                    </button>
-                                ` : `
-                                    <div class="bg-[#0E4632] text-[#F2D388] px-2 py-1 rounded-xl flex items-center gap-2.5 text-xs font-extrabold shadow-xs">
-                                        <button onclick="updateQty(${item.id}, -1)" class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center active:scale-90">−</button>
-                                        <span class="text-white">${qty}</span>
-                                        <button onclick="updateQty(${item.id}, 1)" class="w-5 h-5 rounded-lg bg-white/15 flex items-center justify-center active:scale-90">+</button>
-                                    </div>
-                                `}
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        // --- 3D MODAL PREVIEW ---
-        function open3DPreview(itemId) {
-            const item = menuItems.find(m => m.id === itemId);
-            if (!item) return;
-            const previewImg = document.getElementById('preview3DImg');
-            previewImg.onerror = () => {
-                if (item.fallbackType) previewImg.src = getDishImage(item.fallbackType);
-            };
-            previewImg.src = item.image;
-            document.getElementById('preview3DName').textContent = item.name;
-            document.getElementById('preview3DDesc').textContent = item.subtitle;
-            document.getElementById('preview3DPrice').textContent = `${item.price} SAR`;
-            document.getElementById('preview3DAddBtn').onclick = () => {
-                addToCart(item.id);
-                close3DPreview();
-            };
-            document.getElementById('preview3DModal').classList.remove('hidden');
-        }
-
-        function close3DPreview() {
-            document.getElementById('preview3DModal').classList.add('hidden');
-        }
-
-        // --- CART LOGIC ---
-        function addToCart(itemId) {
-            state.cart[itemId] = (state.cart[itemId] || 0) + 1;
-            renderMenuFeed();
-            updateCartUI();
-        }
-
-        function updateQty(itemId, delta) {
-            const next = (state.cart[itemId] || 0) + delta;
-            if (next <= 0) {
-                delete state.cart[itemId];
-            } else {
-                state.cart[itemId] = next;
-            }
-            renderMenuFeed();
-            updateCartUI();
-            if (!document.getElementById('cartModal').classList.contains('hidden')) {
-                renderCartModalItems();
-            }
-        }
-
-        function getCartTotals() {
-            let totalCount = 0;
-            let subtotal = 0;
-
-            for (const [idStr, qty] of Object.entries(state.cart)) {
+            cartEntries.forEach(([idStr, qty], idx) => {
                 const item = menuItems.find(m => m.id === Number(idStr));
                 if (item) {
-                    totalCount += qty;
-                    subtotal += item.price * qty;
+                    const subTotal = item.price * qty;
+                    totalPrice += subTotal;
+                    orderLines.push(`${idx + 1}. ${item.name} — ${qty} × ${item.price} = ${subTotal} SAR`);
                 }
+            });
+
+            const messageText = [
+                `YANGI BUYURTMA — DASTURXON Makkah`,
+                ``,
+                `Mijoz: ${name}`,
+                `Telefon: ${phone}`,
+                `Manzil: ${address}`,
+                note ? `Izoh: ${note}` : null,
+                ``,
+                `Buyurtma tarkibi:`,
+                ...orderLines,
+                ``,
+                `JAMI SUMMA: ${totalPrice} SAR`
+            ].filter(line => line !== null).join('\n');
+
+            try {
+                const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: messageText
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.ok) {
+                    clearCart();
+                    document.getElementById('order-form').reset();
+                    toggleCartModal(false);
+                    showToast("Buyurtma qabul qilindi!", "Tez orada operatorimiz siz bilan bog‘lanadi. Yoqimli ishtaha!");
+                } else {
+                    throw new Error(data.description || "Telegram API xatoligi");
+                }
+            } catch (error) {
+                console.error("Buyurtma yuborishda xatolik:", error);
+                showToast("Xatolik yuz berdi", "Buyurtma yuborilmadi. Internetni tekshiring yoki botga /start bosilganiga ishonch hosil qiling.", true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
             }
-
-            return { totalCount, subtotal, finalTotal: subtotal };
-        }
-
-        function updateCartUI() {
-            const { totalCount, finalTotal, subtotal } = getCartTotals();
-            const dock = document.getElementById('floatingCartDock');
-
-            if (totalCount > 0) {
-                dock.classList.remove('hidden');
-                document.getElementById('dockItemCount').textContent = totalCount;
-                document.getElementById('dockTotalPrice').textContent = `${finalTotal} SAR`;
-            } else {
-                dock.classList.add('hidden');
-                closeCartModal();
-            }
-
-            document.getElementById('cartSubtotalText').textContent = `${subtotal} SAR`;
-            document.getElementById('finalTotalText').textContent = `${finalTotal} SAR`;
-        }
-
-        function openCartModal() {
-            renderCartModalItems();
-            updateCartUI();
-            document.getElementById('cartModal').classList.remove('hidden');
-        }
-
-        function closeCartModal() {
-            document.getElementById('cartModal').classList.add('hidden');
-        }
-
-        function renderCartModalItems() {
-            const list = document.getElementById('cartItemsList');
-            const entries = Object.entries(state.cart);
-
-            list.innerHTML = entries.map(([idStr, qty]) => {
-                const item = menuItems.find(m => m.id === Number(idStr));
-                if (!item) return '';
-                return `
-                    <div class="flex items-center justify-between gap-3 bg-white border border-[#D8C3A3] p-2.5 rounded-2xl">
-                        <div class="flex items-center gap-2.5">
-                            <img src="${item.image}" onerror="if('${item.fallbackType || ''}') this.src=getDishImage('${item.fallbackType || ''}')" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-[#C89B5B]">
-                            <div>
-                                <h4 class="text-xs font-extrabold text-[#16241D]">${item.name}</h4>
-                                <p class="text-xs text-[#0E4632] font-bold mt-0.5">${item.price * qty} SAR</p>
-                            </div>
-                        </div>
-                        <div class="bg-[#0E4632] text-[#F2D388] py-1 px-2 rounded-xl flex items-center gap-2.5 text-xs font-extrabold">
-                            <button onclick="updateQty(${item.id}, -1)" class="w-5 h-5 rounded-md bg-white/15 flex items-center justify-center">−</button>
-                            <span class="text-white">${qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)" class="w-5 h-5 rounded-md bg-white/15 flex items-center justify-center">+</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function setOrderType(type) {
-            state.orderType = type;
-            const delivBtn = document.getElementById('delivBtn');
-            const pickupBtn = document.getElementById('pickupBtn');
-            const addrGroup = document.getElementById('addressFieldGroup');
-
-            if (type === 'delivery') {
-                delivBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-[#0E4632] text-[#F2D388] transition';
-                pickupBtn.className = 'py-2 rounded-lg text-xs font-bold text-stone-600 transition';
-                addrGroup.classList.remove('hidden');
-            } else {
-                pickupBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-[#0E4632] text-[#F2D388] transition';
-                delivBtn.className = 'py-2 rounded-lg text-xs font-bold text-stone-600 transition';
-                addrGroup.classList.add('hidden');
-            }
-        }
-
-        function submitOrder() {
-            const { totalCount, finalTotal } = getCartTotals();
-            if (totalCount === 0) return;
-
-            const phoneVal = document.getElementById('customerPhoneInput').value.trim();
-            const orderNum = Math.floor(1000 + Math.random() * 9000);
-            const phonePart = phoneVal ? ` · ${phoneVal}` : '';
-            document.getElementById('orderReceiptSummary').textContent =
-                `Buyurtma #${orderNum} · ${totalCount} ta taom · ${finalTotal.toFixed(finalTotal % 1 === 0 ? 0 : 2)} SAR${phonePart}`;
-
-            closeCartModal();
-            document.getElementById('orderSuccessModal').classList.remove('hidden');
-        }
-
-        function closeSuccessModal() {
-            document.getElementById('orderSuccessModal').classList.add('hidden');
-            state.cart = {};
-            renderMenuFeed();
-            updateCartUI();
         }
     </script>
 </body>
